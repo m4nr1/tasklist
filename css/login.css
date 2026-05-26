@@ -1,0 +1,35 @@
+/* 1. Estilo base para los mensajes de error */
+.error-message {
+    color: red;            /* Pone el texto en rojo para llamar la atención del usuario */
+    font-size: 0.8em;      /* Hace la letra un poco más pequeña que el texto normal */
+    display: none;         /* Mantiene el mensaje OCULTO por defecto al cargar la página */
+}
+
+/* 2. Activación automática del error 
+   Usa el selector "~" (hermano general). Significa: "Si un elemento con la clase
+   '.form-control' TAMBIÉN tiene la clase '.is-invalid', busca el mensaje de error 
+   ('.error-message') que esté al mismo nivel en el HTML y muéstralo". */
+.form-control.is-invalid ~ .error-message {
+    display: block;        /* Cambia de 'none' a 'block' para que el error sea VISIBLE */
+}
+
+/* 3. Estilo para el contenedor de éxito (Login correcto) */
+.success-message {
+    display: none;         /* Está OCULTO por defecto hasta que JS le da la orden de mostrarse */
+    padding: 15px;         /* Espaciado interno para que el texto no toque los bordes del bloque */
+    border-radius: 5px;    /* Redondea las esquinas del contenedor */
+    margin-top: 20px;      /* Empuja el contenedor hacia abajo, separándolo del botón o formulario */
+}
+
+/* 4. Maquetación y estructura del contenedor principal del Login */
+.login-container {
+    max-width: 400px;      /* Evita que el formulario se estire infinitamente en pantallas grandes */
+    margin: 100px auto;    /* 100px de espacio arriba/abajo y 'auto' a los lados para CENTRARLO horizontalmente */
+}
+
+/* 5. Efecto visual para la tarjeta contenedora */
+.card {
+    /* Agrega una sombra sutil para dar un efecto de elevación o profundidad (diseño limpio/moderno)
+       0 en horizontal, 4px hacia abajo, 8px de difuminado y un color negro con 10% de opacidad (rgba) */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
